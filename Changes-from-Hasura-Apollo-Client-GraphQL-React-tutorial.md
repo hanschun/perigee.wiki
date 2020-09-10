@@ -1,0 +1,11 @@
+Documentation update to preserve steps taken against the [https://hasura.io/learn/graphql/react/apollo-client/](https://hasura.io/learn/graphql/react/apollo-client/) tutorial.  
+The original tutorial for react doesn't cover connecting to a personal Hasura instance, but I had previously worked through the Hasura next.js course which did so. My original intent was to build a custom DB and connect to it through Hasura, which I was unsuccessful in doing through the tutorial steps.
+I wanted to bookmark my progress here to detail what I had to do that worked for me.
+
+1. - Followed the Hasura next.js tutorial to the point of making queries. [https://hasura.io/learn/graphql/nextjs-fullstack-serverless](https://hasura.io/learn/graphql/nextjs-fullstack-serverless).  
+2. - Had to debug the Auth0 connection with the Hasura tools suggested here: [https://hasura.io/learn/graphql/hasura/authentication/5-test-with-headers/](https://hasura.io/learn/graphql/hasura/authentication/5-test-with-headers/)  
+3. - Changed the suggested implementation of the JWT auth token from the Hasura next.js tutorial to the one found here under the backend authentication tutorial: [https://hasura.io/learn/graphql/hasura/authentication/3-setup-env-vars-hasura/](https://hasura.io/learn/graphql/hasura/authentication/3-setup-env-vars-hasura/). The certificate-based version did not work for me under the debugger or the live application; this worked immediately.
+4. - At this point the app would still not connect to Auth0. The ```@auth0/auth0-spa-js``` package did not return the correct token, returning a id token instead of the access token required. Additionally the package did not contain the methods for retrieving an access token from Auth0. The ```@auth0/auth0-react``` package did. It also had a much simpler form of implementation, requiring a lot less work for me to utilize. With that in mind, I switched packages.
+5. - The final change was updating the components so ensure the Apollo Provider from ```@apollo/apollo-client``` was lifted above the App component. Some changes in the app design helped me achieve this and made, for me, more logical sense in how things were configured.
+
+With these steps completed, I wanted to record the changes made for posterity.
